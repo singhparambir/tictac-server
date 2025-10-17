@@ -17,16 +17,13 @@ export const handleWebhook = (req, res) => {
       process.env.STRIPE_WEBHOOK_SECRET
     );
   } catch (err) {
-    console.error("❌ Webhook signature verification failed:", err.message);
+    console.error(" Webhook signature verification failed:", err.message);
     return res.sendStatus(400);
   }
-
-  // Handle specific event types
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
     console.log("✅ Payment successful:", session.id);
 
-    // 👉 Example: Save to DB, mark user as paid, etc.
   }
 
   res.json({ received: true });
